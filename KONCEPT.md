@@ -7,7 +7,8 @@ siffrornas värde beror på systemet, inte på hur många tecken som ritas.
 
 **Kärnmekanik (touch först):** en bild visar ett tal i egyptiska tecken, romerska siffror eller
 mayasiffror. Tre svarskort; ett tryck räcker. I nivå 2 är riktningen omvänd: talet står skrivet och
-korten är romerska siffror. Fel svar kostar ingenting – ledtråd, sedan pulsar rätt kort.
+korten är romerska siffror. Ett fel svar ger en ledtråd och nytt försök, efter andra felet pulsar rätt
+kort – stjärnan får du när första svaret är rätt.
 
 **5-minuterssession:** 15 uppgifter i tre nivåer (5 + 5 + 5), en förklaring efter varje svar.
 

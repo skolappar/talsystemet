@@ -28,7 +28,7 @@ new Set(U.map((u) => u.fraga)).size === 15 ? ok("alla frågor är olika") : bad(
 /* 2. varje uppgift: tre unika svar, r pekar på rätt, förklaring och ritning finns */
 const svar = ["13", "31", "4", "24", "42", "6", "40", "44", "7", "70",
   "XVI", "XIV", "IXV", "IX", "XI", "VIIII", "IXX", "XIX", "XXI", "XXIV", "XXVI", "IVXX",
-  "XL", "LX", "XXXX", "3", "10", "12", "22", "9", "34", "19", "0", "1", "5", "23", "43"];
+  "XL", "LX", "XXXX", "VI", "XC", "3", "10", "12", "22", "9", "34", "19", "0", "1", "5", "23", "43"];
 U.forEach((u, i) => {
   const tag = "uppgift " + (i + 1);
   if (u.alt.length !== 3) bad(tag + ": " + u.alt.length + " svar");

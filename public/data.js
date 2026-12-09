@@ -16,12 +16,12 @@ window.TS = {
     {
       niva: 1, ritning: "egy13", fraga: "Vilket tal är ritat med egyptiska tecken?",
       alt: ["13", "31", "4"], r: 0,
-      forklaring: "En båge är värd tio och ett streck är värt ett. En båge och tre streck blir 10 + 3 = 13. Egyptierna skrev tecknen i valfri ordning – värdet blev detsamma."
+      forklaring: "En båge är värd tio och ett streck är värt ett. En båge och tre streck blir 10 + 3 = 13. Egyptierna skrev oftast de största tecknen först, men värdet blir detsamma i vilken ordning tecknen än står."
     },
     {
       niva: 1, ritning: "egy24", fraga: "Hur många är tecknen värda tillsammans?",
       alt: ["24", "42", "6"], r: 0,
-      forklaring: "Två bågar är 20 och fyra streck är 4. 20 + 4 = 24. Egyptierna hade inget tecken för noll – man slutade bara skriva när talet tog slut."
+      forklaring: "Två bågar är 20 och fyra streck är 4. 20 + 4 = 24. Egyptierna behövde ingen nolla när de skrev tal: fanns det inga ental skrev man helt enkelt inga streck."
     },
     {
       niva: 1, ritning: "egy31", fraga: "Vilket tal visar bilden?",
@@ -47,13 +47,13 @@ window.TS = {
     },
     {
       niva: 2, ritning: "tal9", fraga: "Vilken romersk siffra betyder 9?",
-      alt: ["IX", "XI", "VIIII"], r: 0,
-      forklaring: "I före X drar bort ett: IX = 10 − 1 = 9. Romarna skrev aldrig fyra I i rad när ett kortare tecken fanns."
+      alt: ["IX", "XI", "VI"], r: 0,
+      forklaring: "I före X drar bort ett: IX = 10 − 1 = 9. I XI och VI står I efter och läggs till, så de är 11 och 6. På gamla romerska stenar står ibland VIIII, men i dag skriver vi IX."
     },
     {
       niva: 2, ritning: "tal19", fraga: "Hur skrev romarna 19?",
       alt: ["IXX", "XIX", "XXI"], r: 1,
-      forklaring: "19 är 10 + 9, och 9 skrivs IX. Alltså XIX. IXX är inte romerskt skrivsätt: ett mindre tecken får bara dra bort från ett större som står direkt efter, som I före V och X."
+      forklaring: "19 är 10 + 9, och 9 skrivs IX. Alltså XIX. I dag gäller: bara ett mindre tecken får stå före ett större, och I får bara stå före V och X. Det mindre tecknet drar bara bort från tecknet direkt efter, inte från XX. Därför skrivs inte IXX."
     },
     {
       niva: 2, ritning: "tal24", fraga: "Vilken romersk siffra betyder 24?",
@@ -62,8 +62,8 @@ window.TS = {
     },
     {
       niva: 2, ritning: "tal40", fraga: "Hur skrev romarna 40?",
-      alt: ["XL", "LX", "XXXX"], r: 0,
-      forklaring: "L är 50 och X före L drar bort tio: XL = 40. Romarna undvek fyra likadana tecken i rad, därför XL i stället för XXXX."
+      alt: ["XL", "LX", "XC"], r: 0,
+      forklaring: "L är 50 och X före L drar bort tio: XL = 50 − 10 = 40. LX är 60 och XC är 90. På gamla stenar finns också XXXX, men i dag skriver vi högst tre likadana tecken i rad."
     },
 
     /* ---------- Nivå 3: mayasiffror, läs bilden ---------- */

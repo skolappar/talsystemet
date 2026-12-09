@@ -2,12 +2,25 @@
 (function () {
   "use strict";
   var D = window.TS;
-  var S = { niva: 1, idx: 0, stjarnor: 0, fel: 0, svarad: false, ljud: true };
+  var S = { niva: 1, idx: 0, stjarnor: 0, nivaStart: 0, fel: 0, svarad: false, ljud: true };
 
   var $ = function (id) { return document.getElementById(id); };
   var hudniva = $("hudniva"), hudupg = $("hudupg"), hudstjarnor = $("hudstjarnor");
   var fragrad = $("fragrad"), scen = $("scen"), svar = $("svar"), forklaring = $("forklaring");
   var ljudknapp = $("ljudknapp");
+
+  /* Dubbeltryck: ett andra tryck inom 450 ms efter ett godkänt tryck, eller efter att skärmen
+     bytts, räknas inte. Ett fel kort som redan är markerat räknas inte igen. */
+  var sparrTill = 0;
+  function sparr(ms) { sparrTill = Date.now() + (ms || 450); }
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("button");
+    if (!b || b.id === "ljudknapp") return;
+    if (Date.now() < sparrTill || b.classList.contains("fel")) {
+      e.stopImmediatePropagation(); e.preventDefault(); return;
+    }
+    sparr();
+  }, true);
 
   function prata(t) { if (S.ljud && typeof window.__rost === "function") window.__rost(t); }
   function tyst() { if (typeof window.__rostStopp === "function") window.__rostStopp(); }
@@ -33,29 +46,25 @@
     var o = '<rect x="0" y="0" width="400" height="300" fill="' + SAND + '"/>';
     var tecken = [];
     var i;
-    for (i = 0; i < tiotal; i++) tecken.push({ typ: "tio" });
-    for (i = 0; i < ental; i++) tecken.push({ typ: "ett" });
-    if (!tecken.length) tecken.push({ typ: "ett" });
-    /* lägg tecknen i rader om högst 10 per rad */
-    var perRad = 10, rader = Math.ceil(tecken.length / perRad);
-    var radH = Math.min(70, 200 / rader);
-    var startY = 130 - (rader - 1) * radH / 2;
-    tecken.forEach(function (t, k) {
-      var rad = Math.floor(k / perRad), kol = k % perRad;
-      var iRad = Math.min(perRad, tecken.length - rad * perRad);
-      var bredd = 300 / perRad;
-      var x = 200 - (iRad - 1) * bredd / 2 + kol * bredd;
-      var y = startY + rad * radH;
-      if (t.typ === "tio") {
-        /* båge: hälbenet, en rundad båge med två fötter */
-        o += '<path d="M' + (x - 15) + ' ' + (y + 12) + ' q0 -26 15 -26 q15 0 15 26" fill="none" stroke="' + TERR +
-          '" stroke-width="8" stroke-linecap="round"/>';
-        o += '<line x1="' + (x - 20) + '" y1="' + (y + 14) + '" x2="' + (x + 20) + '" y2="' + (y + 14) +
-          '" stroke="' + TERR + '" stroke-width="7" stroke-linecap="round"/>';
+    for (i = 0; i < tiotal; i++) tecken.push("tio");
+    for (i = 0; i < ental; i++) tecken.push("ett");
+    if (!tecken.length) tecken.push("ett");
+    /* en rad, med luft mellan tecknen: en båge tar 50 enheter, ett streck 30 */
+    var bredd = { tio: 50, ett: 30 };
+    var total = tecken.reduce(function (s, t) { return s + bredd[t]; }, 0);
+    var x = 200 - total / 2, y = 130;
+    tecken.forEach(function (t) {
+      var cx = x + bredd[t] / 2;
+      if (t === "tio") {
+        /* båge (hälbenet): ett upp-och-nedvänt U, utan streck under */
+        o += '<path d="M' + (cx - 15) + ' ' + (y + 16) + ' V' + (y - 6) + ' Q' + (cx - 15) + ' ' + (y - 24) + ' ' + cx + ' ' + (y - 24) +
+          ' Q' + (cx + 15) + ' ' + (y - 24) + ' ' + (cx + 15) + ' ' + (y - 6) + ' V' + (y + 16) + '" fill="none" stroke="' + TERR +
+          '" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>';
       } else {
-        o += '<line x1="' + x + '" y1="' + (y - 22) + '" x2="' + x + '" y2="' + (y + 16) +
+        o += '<line x1="' + cx + '" y1="' + (y - 22) + '" x2="' + cx + '" y2="' + (y + 16) +
           '" stroke="' + BRUN + '" stroke-width="7" stroke-linecap="round"/>';
       }
+      x += bredd[t];
     });
     o += txt(200, 268, "egyptiska tecken", 20, K, 700);
     o += txt(200, 292, "streck = 1 · båge = 10", 16, "#6b5b45");
@@ -74,9 +83,11 @@
     for (i = 0; i < streck; i++) {
       o += '<rect x="' + (cx - 34) + '" y="' + (cy - 6 + i * 14) + '" width="68" height="9" rx="4" fill="' + TERR + '"/>';
     }
+    /* prickarna ligger direkt ovanför det översta strecket (eller mitt i raden utan streck) */
+    var py = streck ? cy - 18 : cy;
     for (i = 0; i < prickar; i++) {
       var px = cx - (prickar - 1) * 13 + i * 26;
-      o += '<circle cx="' + px + '" cy="' + (cy - 16 - streck * 14) + '" r="7.5" fill="' + TERR + '"/>';
+      o += '<circle cx="' + px + '" cy="' + py + '" r="7.5" fill="' + TERR + '"/>';
     }
     return o;
   }
@@ -161,6 +172,8 @@
       b.addEventListener("click", function () { svara(i); });
       svar.appendChild(b);
     });
+    $("spela").scrollTop = 0;
+    sparr();
     setTimeout(function () { prata(u.fraga); }, 600);
   }
 
@@ -178,9 +191,13 @@
       hudstjarnor.textContent = S.stjarnor + " ★";
       markera(i, "ratt");
       forklaring.textContent = u.forklaring; forklaring.hidden = false;
-      prata(D.RATT + " " + u.forklaring);
       $("nastarad").hidden = false;
+      sparr();
+      $("nasta").scrollIntoView({ block: "nearest" });
+      prata(D.RATT + " " + u.forklaring);
     } else {
+      var kort = svar.querySelector('[data-i="' + i + '"]');
+      if (kort && kort.classList.contains("fel")) return;
       S.fel++;
       markera(i, "fel");
       if (S.fel === 1) prata(D.FEL1);
@@ -188,45 +205,50 @@
     }
   }
 
+  /* Nästa: rösten får tala klart tills barnet trycker. Efter nivå 3 kommer slutskärmen direkt. */
   function nasta() {
     if (!S.svarad) return;
     $("nastarad").hidden = true;
     S.svarad = false;
-    if (S.timer) { clearTimeout(S.timer); S.timer = null; }
     tyst();
     S.idx++;
-    if (S.idx >= items().length) { nivaKlar(); return; }
-    visa();
+    if (S.idx < items().length) { visa(); return; }
+    if (S.niva < 3) nivaKlar(); else slut();
   }
 
   function nivaKlar() {
+    var n = items().length;
     $("spela").hidden = true;
-    $("niva-titel").textContent = S.niva < 3 ? "Nivån är klar!" : "Alla nivåer är klara!";
-    $("niva-stjarnor").textContent = "5 uppgifter gjorda · " + S.stjarnor + " stjärnor";
+    $("niva-titel").textContent = "Nivån är klar!";
+    $("niva-stjarnor").textContent = n + " uppgifter gjorda · " + (S.stjarnor - S.nivaStart) + " av " + n + " stjärnor";
+    $("niva-vidare").textContent = "Nästa nivå";
     $("nivaklar").hidden = false;
+    sparr();
     prata(D.NIVA_KLAR);
-    var knapp = $("niva-vidare");
-    knapp.textContent = S.niva < 3 ? "Nästa nivå" : "Se resultat";
-    knapp.onclick = function () {
-      $("nivaklar").hidden = true;
-      if (S.niva < 3) {
-        S.niva++; S.idx = 0; $("spela").hidden = false; visa();
-        skicka("level", S.niva);
-        prata(D.NIVAER[S.niva - 1].intro);
-      } else slut();
-    };
+  }
+
+  function nastaNiva() {
+    $("nivaklar").hidden = true;
+    S.niva++; S.idx = 0; S.nivaStart = S.stjarnor;
+    $("spela").hidden = false;
+    visa();
+    skicka("level", S.niva);
+    prata(D.NIVAER[S.niva - 1].intro);
   }
 
   function slut() {
+    $("spela").hidden = true;
+    $("nivaklar").hidden = true;
     $("slutskarm").hidden = false;
     $("slut-stjarnor").textContent = "★ " + S.stjarnor + " av 15";
+    sparr();
     prata(D.ALLA_KLARA + " " + D.SLUT_RAD);
     skicka("round_done", Math.round(S.stjarnor / 15 * 100));
   }
 
   function starta() {
     var ljud = S.ljud;
-    S = { niva: 1, idx: 0, stjarnor: 0, fel: 0, svarad: false, ljud: ljud };
+    S = { niva: 1, idx: 0, stjarnor: 0, nivaStart: 0, fel: 0, svarad: false, ljud: ljud };
     $("startskarm").hidden = true; $("nivaklar").hidden = true; $("slutskarm").hidden = true;
     $("spela").hidden = false;
     skicka("round_start");
@@ -236,6 +258,7 @@
   }
 
   $("nasta").addEventListener("click", nasta);
+  $("niva-vidare").addEventListener("click", nastaNiva);
   document.querySelector("#startskarm .play").addEventListener("click", starta);
   $("spela-igen").addEventListener("click", function () { $("slutskarm").hidden = true; starta(); });
 
