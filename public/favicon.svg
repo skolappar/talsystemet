@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Talsystemet">
+<rect width="100" height="100" rx="22" fill="#a0522d"/>
+<path d="M24 60 q0 -34 26 -34 q26 0 26 34" fill="none" stroke="#fdf8ec" stroke-width="7" stroke-linecap="round"/>
+<line x1="18" y1="62" x2="82" y2="62" stroke="#fdf8ec" stroke-width="7" stroke-linecap="round"/>
+<line x1="30" y1="74" x2="30" y2="92" stroke="#fdf8ec" stroke-width="7" stroke-linecap="round"/>
+<line x1="50" y1="74" x2="50" y2="92" stroke="#fdf8ec" stroke-width="7" stroke-linecap="round"/>
+<line x1="70" y1="74" x2="70" y2="92" stroke="#fdf8ec" stroke-width="7" stroke-linecap="round"/>
+</svg>
