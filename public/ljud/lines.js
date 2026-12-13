@@ -21,7 +21,7 @@ window.__ROST = {
  "Vilken romersk siffra betyder 24?": "4fc8bbe88f",
  "Rätt! XX är 20 och IV är 4. XXIV = 20 + 4 = 24. Tecknen står i storleksordning från vänster, utom när ett mindre tecken drar bort.": "4c93569093",
  "Hur skrev romarna 40?": "5b0a2d1760",
- "Rätt! L är 50 och X före L drar bort tio: XL = 50 − 10 = 40. LX är 60 och XC är 90. På gamla stenar finns också XXXX, men i dag skriver vi högst tre likadana tecken i rad.": "2db71ee459",
+ "Rätt! L är 50 och X före L drar bort tio: XL = 50 − 10 = 40. LX är 60, och XC är 90, eftersom C är 100. På gamla stenar finns också XXXX, men i dag skriver vi högst tre likadana tecken i rad.": "f8bb961f6e",
  "Vilket tal visar mayasiffrorna?": "59481b6f8f",
  "Rätt! Ett streck är värt fem och varje prick ett. 5 + 2 = 7. Mayafolket skrev siffrorna under varandra, med de största värdena högst upp.": "94baa17df6",
  "Hur många är tecknen värda?": "fc0f90978b",

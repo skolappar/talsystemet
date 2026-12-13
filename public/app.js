@@ -114,7 +114,7 @@
     o += '<rect x="96" y="66" width="208" height="140" rx="14" fill="' + PAPER + '" stroke="' + TERR + '" stroke-width="5"/>';
     o += '<text x="200" y="168" text-anchor="middle" font-size="92" font-weight="700" fill="' + K + '">' + n + '</text>';
     o += txt(200, 244, "så här skrivs talet i dag", 18, K, 700);
-    o += txt(200, 272, "hur skrev romarna det?", 17, "#6b5b45");
+    o += txt(200, 272, "I = 1 · V = 5 · X = 10 · L = 50", 17, "#6b5b45");
     return svg(o);
   }
 

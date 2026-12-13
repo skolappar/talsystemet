@@ -63,7 +63,7 @@ window.TS = {
     {
       niva: 2, ritning: "tal40", fraga: "Hur skrev romarna 40?",
       alt: ["XL", "LX", "XC"], r: 0,
-      forklaring: "L är 50 och X före L drar bort tio: XL = 50 − 10 = 40. LX är 60 och XC är 90. På gamla stenar finns också XXXX, men i dag skriver vi högst tre likadana tecken i rad."
+      forklaring: "L är 50 och X före L drar bort tio: XL = 50 − 10 = 40. LX är 60, och XC är 90, eftersom C är 100. På gamla stenar finns också XXXX, men i dag skriver vi högst tre likadana tecken i rad."
     },
 
     /* ---------- Nivå 3: mayasiffror, läs bilden ---------- */
